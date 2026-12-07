@@ -102,7 +102,7 @@ step: interfaces
 
 C'est ce qui explique deux choses que vous entendrez souvent. « Kubernetes » ne désigne pas un produit unique : chaque distribution, et chaque offre de cloud, assemble Kubernetes avec ses propres pièces. Et pourtant, d'un cluster à l'autre, les commandes et les fichiers restent les mêmes : ce que vous apprenez sur un cluster d'apprentissage vaut sur un cluster de production.
 
-> 💡 Dans le parcours, vous croiserez deux de ces pièces sans avoir à les installer : le runtime, que `kubectl get nodes -o wide` nomme dans sa dernière colonne, et le plugin réseau Calico, qui rendra possibles les règles réseau du layer « Isoler ».
+> 💡 Deux de ces pièces se voient sans rien installer : le runtime, que `kubectl get nodes -o wide` nomme dans sa dernière colonne, et le plugin réseau (Calico avec minikube), qui permet les règles réseau.
 
 ## Deux entrées : la vôtre, et celle des utilisateurs
 
@@ -127,7 +127,7 @@ La conséquence est rassurante : si le control plane s'arrête, plus rien ne se 
 - CRI, CNI et CSI sont trois prises standard : le runtime, le réseau et le stockage s'y branchent, et se choisissent.
 - Vous entrez par l'API server, les utilisateurs par les nœuds.
 
-La suite du parcours vous fait démarrer un cluster, puis retrouver ces pièces une par une dans le vôtre, avec [Ce qu'il y a dans un cluster Kubernetes](https://byte-layers.com/fr/bits/k8s-cluster-anatomy).
+Pour retrouver ces pièces une par une dans un vrai cluster : [Ce qu'il y a dans un cluster Kubernetes](https://byte-layers.com/fr/bits/k8s-cluster-anatomy).
 
 ```quiz
 prompt: "Une équipe remplace Calico par Cilium dans son cluster. Quelle interface rend ce changement possible sans toucher à Kubernetes lui-même ?"
