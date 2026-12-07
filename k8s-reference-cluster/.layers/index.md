@@ -10,7 +10,7 @@ duration: 20
 requires: "0.6.0"
 ---
 
-Vous avez tout pratiqué sur un cluster d'un seul nœud, sur votre machine : l'application de vote, et `kubectl` entre vos mains. En production, le cluster n'est qu'une partie du travail. Il est entouré d'outils, et leurs noms reviennent dans toutes les conversations : Argo CD, Cilium, Vault, Grafana… Cette page les pose un à un sur un même schéma, en répondant chaque fois à une question simple. Vous saurez à quoi sert chaque pièce, et ce qu'elle remplace ou complète dans ce que vous connaissez déjà. Viennent ensuite les façons de travailler qui vont avec ces outils, et les contraintes de l'entreprise qui pèsent sur leur choix.
+Un cluster d'apprentissage tient sur une seule machine, avec un seul nœud. En production, le cluster n'est qu'une partie du travail. Il est entouré d'outils, et leurs noms reviennent dans toutes les conversations : Argo CD, Cilium, Vault, Grafana… Cette page les pose un à un sur un même schéma, en répondant chaque fois à une question simple. Vous saurez à quoi sert chaque pièce, et ce qu'elle remplace ou complète dans ce que vous connaissez déjà. Viennent ensuite les façons de travailler qui vont avec ces outils, et les contraintes de l'entreprise qui pèsent sur leur choix.
 
 **Pour qui ?** Pour vous, que vous soyez technique ou non : il s'agit de lire une carte, pas d'installer quoi que ce soit. Rien à lancer, ni cluster ni terminal, et aucun fichier n'est créé sur votre machine.
 
@@ -24,7 +24,7 @@ Le schéma se construit en huit questions, puis une vue d'ensemble ; les pratiqu
 
 ## Qui fait tourner les conteneurs ?
 
-Des machines, les nœuds, avec les pièces que tout cluster possède. Vous en connaissez déjà plusieurs : elles tournaient dans votre cluster.
+Des machines, les nœuds, avec les pièces que tout cluster possède. Plusieurs tournent déjà dans un cluster d'apprentissage comme minikube.
 
 ```scene
 lesson: assets/reference-cluster.scene.json
@@ -37,10 +37,10 @@ Le tableau donne le rôle de chaque pièce de ce socle.
 |---|---|---|
 | **Talos Linux** | le système des nœuds : minimal, immuable (on ne le modifie pas, on le remplace), sans SSH ni shell (personne ne s'y connecte pour taper des commandes), réglé par une API | une distribution Linux classique, à durcir et à tenir à jour machine par machine |
 | **kube-apiserver** et **etcd** | l'API du cluster, et la base où elle range tout | rien : ce sont les pièces d'origine de Kubernetes |
-| **containerd** | lance les conteneurs sur chaque nœud ; Kubernetes lui parle par une interface standard, la CRI | rien : un moteur de conteneurs tournait déjà sur le nœud de votre cluster |
-| **Cilium** | le réseau du cluster, appuyé sur eBPF, une technologie du noyau Linux qui permet d'y brancher de petits programmes ; son outil Hubble montre qui parle à qui | il tient la place du plugin réseau (le plugin CNI) de votre cluster, Calico avec minikube, et peut remplacer kube-proxy, la pièce d'origine qui dirige le trafic des Services vers les pods |
-| **CSI** | l'interface standard par laquelle Kubernetes obtient des volumes, les disques où une application garde ses données ; derrière, le stockage du cloud ou Longhorn, un stockage installé dans le cluster, qui copie chaque volume sur plusieurs nœuds | rien que ce parcours ait abordé : les volumes sont un sujet à venir |
-| **Registre d'images** | garde les images, que chaque nœud télécharge | rien : vous utilisiez déjà `ghcr.io` |
+| **containerd** | lance les conteneurs sur chaque nœud ; Kubernetes lui parle par une interface standard, la CRI | rien : un moteur de conteneurs tourne déjà sur le nœud d'un cluster minikube |
+| **Cilium** | le réseau du cluster, appuyé sur eBPF, une technologie du noyau Linux qui permet d'y brancher de petits programmes ; son outil Hubble montre qui parle à qui | il tient la place du plugin réseau (le plugin CNI), Calico avec minikube, et peut remplacer kube-proxy, la pièce d'origine qui dirige le trafic des Services vers les pods |
+| **CSI** | l'interface standard par laquelle Kubernetes obtient des volumes, les disques où une application garde ses données ; derrière, le stockage du cloud ou Longhorn, un stockage installé dans le cluster, qui copie chaque volume sur plusieurs nœuds | un ajout : les volumes sont un sujet à part |
+| **Registre d'images** | garde les images, que chaque nœud télécharge | rien : un registre comme `ghcr.io` |
 
 ## Qui déploie ?
 
@@ -114,7 +114,7 @@ Ces outils complètent ce que Kubernetes fournit déjà : les NetworkPolicies, e
 
 ## Qui adapte la capacité ?
 
-Vous avez changé le nombre de réplicas à la main. Ici, deux outils le font, à deux étages : l'un ajuste le nombre de pods, l'autre le nombre de machines.
+Le nombre de réplicas se change à la main ; ici, deux outils le font, à deux étages : l'un ajuste le nombre de pods, l'autre le nombre de machines.
 
 ```scene
 lesson: assets/reference-cluster.scene.json
@@ -201,7 +201,7 @@ Une équipe ne choisit pas ses outils dans le vide. Quatre contraintes de l'entr
 | **Réseau de l'entreprise** | un pare-feu et un proxy, pas d'accès direct à Internet : les images et les paquets passent par des miroirs internes, les adresses et les certificats suivent les règles de la maison |
 | **Plusieurs environnements** | développement, recette, production : un cluster ou un namespace pour chacun, la même description dans Git adaptée à chacun (Kustomize, Helm), et une version qui passe de l'un à l'autre |
 
-## Une carte pour la suite
+## Des sujets à creuser
 
 Chaque famille de pièces de ce schéma est un sujet à part entière, avec ses gestes et ses pièges :
 

@@ -75,7 +75,7 @@ Deux colonnes répondent à la question. `ROLES` indique `control-plane` : ce n�
 
 ## Les composants du cluster tournent eux-mêmes dans des pods
 
-Le lab vous a montré le namespace `kube-system`, celui du cluster lui-même. C'est là que vivent ses composants. L'option `-n` désigne le namespace à regarder, à la place du vôtre :
+Le namespace `kube-system` est celui du cluster lui-même. C'est là que vivent ses composants. L'option `-n` désigne le namespace à regarder, à la place du vôtre :
 
 ```exec
 kubectl get pods -n kube-system
@@ -116,13 +116,13 @@ Un seul manque à l'appel, le **kubelet**. Ce n'est pas un pod : c'est un progra
 
 ## Le trajet d'une demande, de kubectl au conteneur
 
-Dans le lab, vous avez lancé un pod avec `kubectl run`. Vous pouvez maintenant dire ce qui s'est passé à ce moment-là, dans l'ordre :
+Quand on lance un pod avec `kubectl run`, voici ce qui se passe, dans l'ordre :
 
-1. `kubectl` a envoyé votre demande à l'**API server**.
-2. L'API server l'a notée dans **etcd** : un pod est demandé, il n'existe pas encore.
-3. L'**ordonnanceur** a vu ce pod sans nœud, et lui en a choisi un. Dans votre cluster, le choix est vite fait.
-4. Le **kubelet** de ce nœud a vu qu'un pod lui était confié, et a demandé au **runtime** de télécharger l'image et de lancer le conteneur.
-5. Le kubelet a rapporté l'état du pod à l'API server : c'est ce que `kubectl get pods` vous a affiché, `Running`.
+1. `kubectl` envoie votre demande à l'**API server**.
+2. L'API server la note dans **etcd** : un pod est demandé, il n'existe pas encore.
+3. L'**ordonnanceur** voit ce pod sans nœud, et lui en choisit un. Dans un cluster d'un seul nœud, le choix est vite fait.
+4. Le **kubelet** de ce nœud voit qu'un pod lui est confié, et demande au **runtime** de télécharger l'image et de lancer le conteneur.
+5. Le kubelet rapporte l'état du pod à l'API server : c'est ce qu'affiche `kubectl get pods`, `Running`.
 
 L'ordonnanceur, les contrôleurs et les kubelets ne se parlent pas entre eux : tous passent par l'API server, comme vous. Lui seul lit et écrit dans etcd.
 
@@ -138,7 +138,7 @@ Pour garder ces mots en tête, pensez à une ville :
 | Conteneur | un occupant |
 | Namespace | un quartier |
 
-La ville s'agrandira au fil du parcours : chaque nouvel objet de Kubernetes y trouvera sa place.
+Chaque nouvel objet de Kubernetes trouve sa place dans cette ville.
 
 > 💡 **Dans un Kubernetes managé**, celui que louent les fournisseurs de cloud (EKS chez AWS, GKE chez Google, AKS chez Azure), le fournisseur gère le control plane à votre place : vous ne vous occupez que des nœuds et de vos applications.
 

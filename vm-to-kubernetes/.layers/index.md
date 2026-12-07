@@ -14,7 +14,7 @@ Quand on change la façon d'héberger une application, l'application reste la m�
 
 **Pour qui ?** Pour tout le monde, et en particulier pour les profils non techniques. Il n'y a rien à installer ni à lancer : ni cluster, ni terminal, et aucun fichier n'est créé sur votre machine.
 
-**Ce qui est supposé** : vous connaissez l'application de vote, que vous avez lancée en conteneurs dans [Échauffement : la voting app en conteneurs](https://byte-layers.com/fr/labs/voting-app-containers-warmup), puis sur un cluster dans [Déployer la voting app complète](https://byte-layers.com/fr/labs/k8s-voting-app). Vous avez vu un cluster réparer une application et la mettre à jour, ce qu'enseignent [Déployer une application avec un Deployment](https://byte-layers.com/fr/skills/k8s-deployment) et [Mettre à jour sans coupure et revenir en arrière](https://byte-layers.com/fr/skills/k8s-rolling-update).
+**Ce qui est supposé** : vous connaissez l'application de vote, celle des labs [Échauffement : la voting app en conteneurs](https://byte-layers.com/fr/labs/voting-app-containers-warmup) (en conteneurs) et [Déployer la voting app complète](https://byte-layers.com/fr/labs/k8s-voting-app) (sur un cluster). Vous avez vu un cluster réparer une application et la mettre à jour, ce qu'enseignent [Déployer une application avec un Deployment](https://byte-layers.com/fr/skills/k8s-deployment) et [Mettre à jour sans coupure et revenir en arrière](https://byte-layers.com/fr/skills/k8s-rolling-update).
 
 # De la VM à Kubernetes : ce qui change vraiment
 
@@ -99,7 +99,7 @@ Le tableau fait le compte de ce que ce cluster d'un nœud apporte.
 | les mises à jour progressives et le retour arrière | une mise à l'échelle qui dépasse la taille de la VM |
 | les Services | |
 
-Un cluster d'un seul nœud est utile pour apprendre, et c'est ce que vous avez utilisé dans ce parcours. Il ne convient pas à la production.
+Un cluster d'un seul nœud est utile pour apprendre. Il ne convient pas à la production.
 
 ## Un vrai cluster : six décisions à prendre
 
